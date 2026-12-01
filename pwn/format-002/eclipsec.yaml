@@ -1,0 +1,18 @@
+id: pwn-format-002
+name: Fuga con Format String
+version: "1.0"
+
+category: pwn
+difficulty: medium
+points: 250
+
+author: EclipSec
+description: >-
+  Un servicio de diagnóstico en C carga el secreto del sistema en un buffer de
+  la pila y luego imprime la entrada del usuario directamente con printf(buf).
+  Filtra el contenido de la pila mediante especificadores de formato para
+  reconstruir la flag.
+
+target:
+  type: http
+  port: 8093

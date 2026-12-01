@@ -1,0 +1,9 @@
+services:
+  challenge:
+    build: .
+    container_name: eclipsec-misc-automation-004
+    ports:
+      - "8099:8099"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped

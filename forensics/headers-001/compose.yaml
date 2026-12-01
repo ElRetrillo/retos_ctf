@@ -1,0 +1,16 @@
+services:
+  challenge:
+    build: .
+    image: eclipsec/forensics-headers-001:1.0
+    container_name: eclipsec-forensics-headers-001
+    ports:
+      - "8088:8088"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    tmpfs:
+      - /tmp

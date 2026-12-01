@@ -1,0 +1,17 @@
+id: misc-git-002
+name: Secreto en el Historial Git
+version: "1.0"
+
+category: misc
+difficulty: easy
+points: 150
+
+author: EclipSec
+description: >-
+  Un desarrollador subió por error un archivo de configuración con un secreto y
+  luego lo eliminó en un commit posterior. Descarga el repositorio empaquetado e
+  inspecciona el historial Git completo para recuperarlo.
+
+target:
+  type: http
+  port: 8097

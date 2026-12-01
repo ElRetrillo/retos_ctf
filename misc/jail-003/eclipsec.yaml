@@ -1,0 +1,17 @@
+id: misc-jail-003
+name: Motor de Reglas Restringido
+version: "1.0"
+
+category: misc
+difficulty: medium
+points: 250
+
+author: EclipSec
+description: >-
+  Una consola de diagnóstico evalúa expresiones Python filtrando palabras clave
+  mediante una lista negra simple. Evade el filtro y recupera el secreto
+  almacenado en el contexto de evaluación.
+
+target:
+  type: http
+  port: 8098

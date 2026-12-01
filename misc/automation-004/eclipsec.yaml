@@ -1,0 +1,17 @@
+id: misc-automation-004
+name: Automatización contra Reloj
+category: misc
+difficulty: hard
+points: 350
+description: >-
+  Servicio HTTP de cálculo en vivo que exige completar 20 rondas consecutivas
+  encadenadas mediante tokens HMAC-SHA256 en menos de 5 segundos totales.
+target:
+  type: http
+  port: 8099
+tags:
+  - misc
+  - automation
+  - scripting
+  - hmac
+  - timing

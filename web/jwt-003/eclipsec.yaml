@@ -1,0 +1,17 @@
+id: web-jwt-003
+name: Token de Sesión Forjado
+version: "1.0"
+
+category: web
+difficulty: medium
+points: 250
+
+author: EclipSec
+description: >-
+  El panel corporativo gestiona la autorización de sesiones mediante cookies JWT
+  firmadas con HS256. Inspecciona los metadatos expuestos por la aplicación y
+  escala tus privilegios al rol admin para acceder a la flag.
+
+target:
+  type: http
+  port: 8082

@@ -1,0 +1,17 @@
+id: crypto-ecb-003
+name: Oráculo de Bloques (AES-ECB)
+version: "1.0"
+
+category: crypto
+difficulty: medium
+points: 250
+
+author: EclipSec
+description: >-
+  El servicio genera tokens de perfil cifrados con AES-128-ECB bajo el formato
+  "user=<input>&role=guest". Aprovecha la independencia entre bloques ECB para
+  reordenar bloques y forjar un token válido con role=admin.
+
+target:
+  type: http
+  port: 8086

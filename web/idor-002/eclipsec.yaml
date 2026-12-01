@@ -1,0 +1,17 @@
+id: web-idor-002
+name: Expedientes Corporativos (IDOR)
+version: "1.0"
+
+category: web
+difficulty: easy
+points: 150
+
+author: EclipSec
+description: >-
+  El visor corporativo de expedientes de SecureCorp muestra los documentos
+  asignados al analista actual mediante /api/expediente/<id>. Analiza cómo se
+  consultan los registros y localiza el expediente reservado de la dirección.
+
+target:
+  type: http
+  port: 8081

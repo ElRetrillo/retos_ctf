@@ -1,68 +1,32 @@
-# Contributing a challenge
+# Guía de Contribución — EclipSec Retos CTF
 
-A challenge is a self-contained directory under a category folder. To add one:
+Cada reto debe ser **100 % autocontenido** dentro de su subdirectorio `<categoria>/<slug>/`, ya que `eclipsec-cli` descarga únicamente esa carpeta al equipo del estudiante.
 
-## 1. Pick an id and path
+## Estructura obligatoria por reto
 
-- **id**: `<category>-<name>-<nnn>`, e.g. `web-sqli-001`. Globally unique.
-- **path**: `<category>/<name>-<nnn>`, e.g. `web/sqli-001`. This is what the backend stores
-  and the CLI downloads.
-
-## 2. Create the directory
-
-```
-web/sqli-001/
-├── eclipsec.yaml
-├── Dockerfile
-├── compose.yaml
-├── README.md
+```text
+<categoria>/<slug>/
+├── eclipsec.yaml          # Metadatos del reto (id, name, category, difficulty, points, target.port)
+├── Dockerfile             # Imagen ligera con usuario no-root (ctf) y HEALTHCHECK
+├── compose.yaml           # Puerto expuesto + extra_hosts: ["host.docker.internal:host-gateway"]
+├── README.md              # Contexto e instrucciones de arranque (SIN spoilers ni flags)
 └── src/
+    ├── app.py             # Aplicación del reto + rutas proxy del CLI bridge
+    └── ...                # Plantillas HTML / binarios / artefactos propios del reto
 ```
 
-## 3. Write `eclipsec.yaml`
+## Integración obligatoria con EclipSec CLI Bridge
 
-```yaml
-id: web-sqli-001            # unique, matches the backend registry
-name: Login Bypass
-version: "1.0"
-category: web               # web | crypto | pwn | forensics | misc
-difficulty: easy            # easy | medium | hard | insane
-points: 100                 # informational; the backend is the source of truth
-author: EclipSec
-description: Short, spoiler-free summary.
-target:
-  type: http                # http | tcp
-  port: 8080                # the port compose.yaml publishes
-```
+Todos los ejercicios deben incluir en su interfaz web la sección **Validación de Flag — EclipSec CLI** y exponer en su backend Flask las dos rutas estándar de proxy hacia el puente local de la CLI (`ECLIPSEC_CLI_BRIDGE`, por defecto `http://host.docker.internal:41977`):
 
-## 4. Dockerfile rules
+- `GET /eclipsec/status`: consulta `GET {CLI_BRIDGE}/status` y retorna `{connected, authenticated, username}`.
+- `POST /eclipsec/validate`: reenvía `{challenge_id, flag}` mediante `POST {CLI_BRIDGE}/validate` hacia la CLI local, la cual realiza la validación oficial contra el backend de EclipSec CTF Academy y devuelve `{is_correct, approved, points_awarded, new_total_score, message}`.
 
-- Pin the base image and runtime dependency versions.
-- **Run as a non-root user.**
-- Do **not** use `--privileged`, bind `/var/run/docker.sock`, or `network_mode: host`.
-- Add a `HEALTHCHECK` so tooling can detect readiness.
+**Regla de seguridad:** el contenedor del reto nunca debe validar ni aprobar la flag localmente en `/eclipsec/validate`; siempre debe delegar al puente HTTP de `eclipsec-cli`.
 
-## 5. compose.yaml rules
+## Reglas de calidad
 
-- Publish only the port from the manifest.
-- Set `read_only`, drop capabilities and disable privilege escalation where possible.
-
-## 6. README.md rules (player-facing)
-
-Document name, id, category, difficulty, points, objective, how to run, port, how to stop.
-**Do NOT include the solution, the exploit payload, or the flag.**
-
-## 7. Flags
-
-- The flag may live inside the challenge environment (so the player can find it).
-- Flag format: `EclipSec{...}`.
-- The authoritative flag for scoring must also be registered in the EclipSec backend seed.
-- Never expose the flag through any public API response or public documentation.
-
-## 8. Test before opening a PR
-
-```bash
-cd web/sqli-001
-docker compose up --build        # resolve it yourself end-to-end
-docker compose down
-```
+1. **Sin spoilers en `README.md`:** nunca incluir `EclipSec{...}`, payloads de explotación ni soluciones paso a paso.
+2. **Aislamiento total:** no importar módulos ni copiar archivos fuera de `<categoria>/<slug>/`.
+3. **Usuario no-root y `extra_hosts`:** definir `USER ctf` en `Dockerfile` y `host.docker.internal:host-gateway` en `compose.yaml` para compatibilidad con Linux Docker Engine y Docker Desktop.
+4. **Formato de flag:** `EclipSec{...}` alineado exactamente con el seed del backend (`academiahacking_ucncqbo`).

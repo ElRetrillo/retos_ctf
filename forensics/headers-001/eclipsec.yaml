@@ -1,0 +1,17 @@
+id: forensics-headers-001
+name: Evidencia Corrupta (Magic Bytes)
+version: "1.0"
+
+category: forensics
+difficulty: easy
+points: 100
+
+author: EclipSec
+description: >-
+  Se recuperó un archivo de imagen de evidencia con los primeros bytes de su
+  cabecera dañados. Restaura los magic bytes del formato original e inspecciona
+  tanto el contenido visual como sus metadatos (chunks tEXt) para hallar la flag.
+
+target:
+  type: http
+  port: 8088

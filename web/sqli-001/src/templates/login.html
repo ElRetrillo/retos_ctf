@@ -117,6 +117,74 @@
             font-size: 0.65rem;
             opacity: 0.35;
         }
+
+        .cli-box {
+            margin-top: 1.5rem;
+            padding-top: 1.25rem;
+            border-top: 1px solid rgba(48, 54, 61, 0.8);
+        }
+        .cli-box h2 {
+            font-size: 0.85rem;
+            color: #58a6ff;
+            margin-bottom: 0.5rem;
+        }
+        .cli-status {
+            font-size: 0.75rem;
+            margin-bottom: 0.65rem;
+            color: #8b949e;
+        }
+        .cli-status .dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            margin-right: 6px;
+            background: #6e7681;
+        }
+        .cli-status .dot.ok { background: #3fb950; }
+        .cli-status .dot.warn { background: #d29922; }
+        .cli-status .dot.err { background: #f85149; }
+        .cli-form {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        .cli-form input {
+            width: 100%;
+            padding: 0.6rem 0.8rem;
+            background: #0d1117;
+            border: 1px solid #30363d;
+            border-radius: 6px;
+            color: #c9d1d9;
+            font-family: monospace;
+            font-size: 0.85rem;
+        }
+        .cli-form button {
+            margin-top: 0;
+            background: #1f6feb;
+        }
+        .cli-form button:hover {
+            background: #388bfd;
+        }
+        .cli-result {
+            margin-top: 0.75rem;
+            padding: 0.7rem;
+            border-radius: 6px;
+            font-size: 0.82rem;
+            display: none;
+        }
+        .cli-result.approved {
+            display: block;
+            background: rgba(35, 134, 54, 0.22);
+            border: 1px solid #3fb950;
+            color: #3fb950;
+        }
+        .cli-result.rejected {
+            display: block;
+            background: rgba(248, 81, 73, 0.15);
+            border: 1px solid rgba(248, 81, 73, 0.4);
+            color: #f85149;
+        }
     </style>
 </head>
 <body>
@@ -151,7 +219,65 @@
         <div class="msg flag">🚩 {{ flag }}</div>
         {% endif %}
 
+        <section class="cli-box" id="eclipsec-cli-box">
+            <h2>Validación de Flag — EclipSec CLI</h2>
+            <div class="cli-status" id="cli-status"><span class="dot"></span>Comprobando conexión con EclipSec CLI...</div>
+            <form class="cli-form" id="cli-validate-form">
+                <input type="text" id="cli-flag-input" placeholder="EclipSec{...}" autocomplete="off" required>
+                <button type="submit" id="cli-submit-btn">Enviar y Validar Flag</button>
+            </form>
+            <div class="cli-result" id="cli-result"></div>
+        </section>
+
         <div class="footer">&copy; 2026 SecureCorp Defence Systems. All rights reserved.</div>
     </div>
+    <script>
+        async function refreshCliStatus() {
+            const el = document.getElementById('cli-status');
+            try {
+                const res = await fetch('/eclipsec/status');
+                const data = await res.json();
+                if (data.connected && data.authenticated) {
+                    el.innerHTML = `<span class="dot ok"></span>CLI conectado como <strong>${data.username || 'jugador'}</strong>`;
+                } else if (data.connected) {
+                    el.innerHTML = '<span class="dot warn"></span>CLI conectado (sin sesión iniciada)';
+                } else {
+                    el.innerHTML = '<span class="dot err"></span>CLI no detectado (inicia el reto desde EclipSec CLI para validar)';
+                }
+            } catch (e) {
+                el.innerHTML = '<span class="dot err"></span>No se pudo consultar el estado del CLI';
+            }
+        }
+        document.getElementById('cli-validate-form').addEventListener('submit', async (ev) => {
+            ev.preventDefault();
+            const flag = document.getElementById('cli-flag-input').value.trim();
+            const out = document.getElementById('cli-result');
+            const btn = document.getElementById('cli-submit-btn');
+            btn.disabled = true;
+            try {
+                const res = await fetch('/eclipsec/validate', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({ flag })
+                });
+                const data = await res.json();
+                if (data.is_correct === true) {
+                    out.className = 'cli-result approved';
+                    const pts = data.points_awarded ? ` (+${data.points_awarded} pts)` : '';
+                    const total = data.new_total_score !== undefined ? ` — Total: ${data.new_total_score} pts` : '';
+                    out.innerHTML = `<strong>APROBADO</strong>${pts}${total}<br>${data.message || 'Flag verificada correctamente.'}`;
+                } else {
+                    out.className = 'cli-result rejected';
+                    out.textContent = data.message || 'Flag incorrecta o error al validar.';
+                }
+            } catch (e) {
+                out.className = 'cli-result rejected';
+                out.textContent = 'Error de red al validar la flag.';
+            } finally {
+                btn.disabled = false;
+            }
+        });
+        refreshCliStatus();
+    </script>
 </body>
 </html>

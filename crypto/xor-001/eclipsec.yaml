@@ -1,0 +1,17 @@
+id: crypto-xor-001
+name: Llave Repetida (XOR)
+version: "1.0"
+
+category: crypto
+difficulty: easy
+points: 100
+
+author: EclipSec
+description: >-
+  Se interceptó un volcado cifrado en hexadecimal protegido mediante XOR
+  repetitivo con una llave de 4 bytes. Se sabe que el texto plano comienza con
+  el encabezado estándar "ECLIPSEC:". Recupera la llave y descifra la flag.
+
+target:
+  type: http
+  port: 8084

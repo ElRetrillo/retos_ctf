@@ -5,6 +5,8 @@ services:
     container_name: eclipsec-web-sqli-001
     ports:
       - "8080:8080"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     restart: unless-stopped
     # Reasonable isolation — the challenge needs no extra privileges
     security_opt:

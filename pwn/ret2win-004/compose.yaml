@@ -1,0 +1,16 @@
+services:
+  challenge:
+    build: .
+    image: eclipsec/pwn-ret2win-004:1.0
+    container_name: eclipsec-pwn-ret2win-004
+    ports:
+      - "8095:8095"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    tmpfs:
+      - /tmp

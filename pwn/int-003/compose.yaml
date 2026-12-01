@@ -1,0 +1,16 @@
+services:
+  challenge:
+    build: .
+    image: eclipsec/pwn-int-003:1.0
+    container_name: eclipsec-pwn-int-003
+    ports:
+      - "8094:8094"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    tmpfs:
+      - /tmp

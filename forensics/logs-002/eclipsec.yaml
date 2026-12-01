@@ -1,0 +1,17 @@
+id: forensics-logs-002
+name: Exfiltración en Logs HTTP
+version: "1.0"
+
+category: forensics
+difficulty: easy
+points: 150
+
+author: EclipSec
+description: >-
+  El servidor perimetral registró tráfico anómalo entre peticiones legítimas
+  durante un incidente de seguridad. Descarga el archivo access.log, detecta la
+  actividad sospechosa y reconstruye los fragmentos exfiltrados para hallar la flag.
+
+target:
+  type: http
+  port: 8089

@@ -1,0 +1,17 @@
+id: forensics-mem-004
+name: Volcado de Memoria de Proceso
+version: "1.0"
+
+category: forensics
+difficulty: hard
+points: 350
+
+author: EclipSec
+description: >-
+  Se capturó un volcado de memoria de un servicio daemon antes de su cierre.
+  Localiza en el volcado las variables de entorno de sesión y el buffer secreto
+  ofuscado con XOR para reconstruir la flag.
+
+target:
+  type: http
+  port: 8091

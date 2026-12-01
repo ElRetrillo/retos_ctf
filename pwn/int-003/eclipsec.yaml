@@ -1,0 +1,18 @@
+id: pwn-int-003
+name: Desbordamiento de Entero
+version: "1.0"
+
+category: pwn
+difficulty: medium
+points: 300
+
+author: EclipSec
+description: >-
+  Una tienda de licencias corporativas en C calcula el costo total mediante
+  aritmética de enteros de 32 bits con signo (int32_t total = qty * price).
+  Encuentra una cantidad positiva que permita adquirir la licencia maestra
+  con un saldo inicial limitado de 1000 créditos.
+
+target:
+  type: http
+  port: 8094

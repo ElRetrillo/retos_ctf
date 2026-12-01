@@ -1,0 +1,17 @@
+id: crypto-prng-004
+name: Semilla Predecible (PRNG)
+version: "1.0"
+
+category: crypto
+difficulty: hard
+points: 350
+
+author: EclipSec
+description: >-
+  La bóveda de respaldo cifró la flag empleando Python random.Random(timestamp)
+  como generador pseudoaleatorio. Los metadatos del sistema exponen la ventana
+  temporal exacta del respaldo. Recupera la semilla y descifra el volcado.
+
+target:
+  type: http
+  port: 8087

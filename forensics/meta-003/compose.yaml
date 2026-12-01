@@ -1,0 +1,16 @@
+services:
+  challenge:
+    build: .
+    image: eclipsec/forensics-meta-003:1.0
+    container_name: eclipsec-forensics-meta-003
+    ports:
+      - "8090:8090"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    tmpfs:
+      - /tmp

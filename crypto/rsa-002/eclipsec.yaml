@@ -1,0 +1,17 @@
+id: crypto-rsa-002
+name: Primos Cercanos (RSA Fermat)
+version: "1.0"
+
+category: crypto
+difficulty: medium
+points: 200
+
+author: EclipSec
+description: >-
+  Los parámetros RSA generados por un módulo heredado utilizan dos primos p y q
+  demasiado cercanos entre sí. Factoriza N mediante el método de Fermat y
+  descifra el texto cifrado c para obtener la flag.
+
+target:
+  type: http
+  port: 8085

@@ -1,0 +1,17 @@
+id: web-ssti-004
+name: Motor de Plantillas (SSTI)
+version: "1.0"
+
+category: web
+difficulty: hard
+points: 400
+
+author: EclipSec
+description: >-
+  El generador corporativo de reportes permite previsualizar encabezados y
+  cuerpos personalizados mediante un motor de plantillas Jinja2. Analiza cómo se
+  evalúa la plantilla y recupera el archivo secreto alojado en /app/flag.txt.
+
+target:
+  type: http
+  port: 8083

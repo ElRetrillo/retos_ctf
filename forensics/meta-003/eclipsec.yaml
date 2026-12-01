@@ -1,0 +1,17 @@
+id: forensics-meta-003
+name: Rastro Oculto en Artefacto
+version: "1.0"
+
+category: forensics
+difficulty: medium
+points: 200
+
+author: EclipSec
+description: >-
+  Se decomisó un paquete de artefactos gráficos de un proveedor externo.
+  Inspecciona tanto los metadatos XMP incrustados en el SVG como la estructura
+  interna de archivos ocultos dentro del paquete para reconstruir la flag.
+
+target:
+  type: http
+  port: 8090

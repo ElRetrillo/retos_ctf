@@ -1,0 +1,16 @@
+services:
+  challenge:
+    build: .
+    image: eclipsec/misc-encoding-001:1.0
+    container_name: eclipsec-misc-encoding-001
+    ports:
+      - "8096:8096"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    tmpfs:
+      - /tmp

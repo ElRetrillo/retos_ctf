@@ -1,0 +1,16 @@
+services:
+  challenge:
+    build: .
+    image: eclipsec/web-idor-002:1.0
+    container_name: eclipsec-web-idor-002
+    ports:
+      - "8081:8081"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    tmpfs:
+      - /tmp

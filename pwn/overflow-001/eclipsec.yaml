@@ -1,0 +1,17 @@
+id: pwn-overflow-001
+name: Sobreescritura en Pila
+version: "1.0"
+
+category: pwn
+difficulty: easy
+points: 150
+
+author: EclipSec
+description: >-
+  Un binario en C almacena en la pila un buffer de 32 bytes seguido de una
+  bandera de autorización. Descarga el binario y su código fuente, identifica el
+  desbordamiento de buffer y altera la variable de control en el runner web.
+
+target:
+  type: http
+  port: 8092

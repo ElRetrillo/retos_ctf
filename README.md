@@ -1,53 +1,62 @@
-# retos_ctf
+# Retos CTF — EclipSec Academy
 
-Official challenge repository for the **EclipSec CTF** platform (<https://eclipsec.cl>).
+Repositorio oficial de retos locales Dockerizados para **EclipSec CTF Academy**. Cada reto se descarga de forma individual mediante `eclipsec-cli`, se ejecuta localmente en un contenedor Docker aislado y expone una interfaz web con un módulo integrado de validación de flags conectado al puente local de **EclipSec CLI**.
 
-Each challenge is self-contained, runs **locally** on the participant's machine with Docker,
-and is described by a machine-readable `eclipsec.yaml` manifest that the EclipSec backend
-uses to register it. Challenges are downloaded on demand by the **EclipSec CLI**.
+---
 
-```
-retos_ctf/
-├── README.md
-├── CONTRIBUTING.md
-├── .gitignore
-└── web/                      # category
-    └── sqli-001/             # one challenge = one directory
-        ├── eclipsec.yaml     # metadata (id, name, category, difficulty, points, target)
-        ├── Dockerfile
-        ├── compose.yaml
-        ├── README.md         # player-facing: how to run/stop. NO solution, NO flag.
-        └── src/              # challenge source (intentionally vulnerable)
-```
+## Flujo de trabajo con EclipSec CLI
 
-## Layout rules
+1. Instala la CLI (`eclipsec-cli`) e inicia sesión (o vincula tu cuenta desde tu perfil en EclipSec CTF Academy descargando `eclipsec-link.json`).
+2. Vincula y descarga/ejecuta el reto deseado:
+   ```bash
+   eclipsec auth link --file ~/Downloads/eclipsec-link.json
+   # o manualmente:
+   eclipsec pull <categoria>/<slug>
+   eclipsec start <categoria>/<slug>
+   ```
+3. Abre la URL local indicada por la CLI (`http://127.0.0.1:<puerto>`), resuelve el reto y envía la flag en la sección **Validación de Flag — EclipSec CLI** ubicada dentro del propio ejercicio (o usa `eclipsec submit <challenge_id> "EclipSec{...}"`).
+4. El contenedor envía la flag al puente local de la CLI (`http://host.docker.internal:41977`), que la valida directamente contra el backend oficial de EclipSec CTF Academy sin almacenar ni verificar flags localmente en el navegador.
 
-- **One challenge per directory**, grouped by category (`web/`, `crypto/`, `pwn/`, `forensics/`, `misc/`, ...).
-- The directory path (e.g. `web/sqli-001`) is the `path` the backend stores and the CLI downloads.
-- Every challenge **must** ship a valid `eclipsec.yaml`, a `Dockerfile`, a `compose.yaml` and a player `README.md`.
-- A challenge must run with a single `docker compose up --build` and expose the port declared in `eclipsec.yaml`.
+---
 
-## Running a challenge locally
+## Catálogo completo de retos (20 ejercicios)
 
-```bash
-cd web/sqli-001
-docker compose up --build      # start (see each challenge's port)
-docker compose down            # stop
-```
+### Web (`web/`)
+| ID | Nombre | Ruta | Dificultad | Puntos | Puerto |
+| :--- | :--- | :--- | :--- | :---: | :---: |
+| `web-sqli-001` | Login Bypass | `web/sqli-001` | `easy` | 100 | `8080` |
+| `web-idor-002` | Expedientes Corporativos (IDOR) | `web/idor-002` | `easy` | 150 | `8081` |
+| `web-jwt-003` | Token de Sesión Forjado | `web/jwt-003` | `medium` | 250 | `8082` |
+| `web-ssti-004` | Motor de Plantillas (SSTI) | `web/ssti-004` | `hard` | 400 | `8083` |
 
-Or, once the CLI is installed:
+### Criptografía (`crypto/`)
+| ID | Nombre | Ruta | Dificultad | Puntos | Puerto |
+| :--- | :--- | :--- | :--- | :---: | :---: |
+| `crypto-xor-001` | Llave Repetida (XOR) | `crypto/xor-001` | `easy` | 100 | `8084` |
+| `crypto-rsa-002` | Primos Cercanos (RSA Fermat) | `crypto/rsa-002` | `medium` | 200 | `8085` |
+| `crypto-ecb-003` | Oráculo de Bloques (AES-ECB) | `crypto/ecb-003` | `medium` | 250 | `8086` |
+| `crypto-prng-004` | Semilla Predecible (PRNG) | `crypto/prng-004` | `hard` | 350 | `8087` |
 
-```bash
-eclipsec challenge start web-sqli-001
-eclipsec challenge stop  web-sqli-001
-```
+### Forense (`forensics/`)
+| ID | Nombre | Ruta | Dificultad | Puntos | Puerto |
+| :--- | :--- | :--- | :--- | :---: | :---: |
+| `forensics-headers-001` | Evidencia Corrupta (Magic Bytes) | `forensics/headers-001` | `easy` | 100 | `8088` |
+| `forensics-logs-002` | Exfiltración en Logs HTTP | `forensics/logs-002` | `easy` | 150 | `8089` |
+| `forensics-meta-003` | Rastro Oculto en Artefacto | `forensics/meta-003` | `medium` | 200 | `8090` |
+| `forensics-mem-004` | Volcado de Memoria de Proceso | `forensics/mem-004` | `hard` | 350 | `8091` |
 
-## Security
+### Explotación / Pwn (`pwn/`)
+| ID | Nombre | Ruta | Dificultad | Puntos | Puerto |
+| :--- | :--- | :--- | :--- | :---: | :---: |
+| `pwn-overflow-001` | Sobreescritura en Pila | `pwn/overflow-001` | `easy` | 150 | `8092` |
+| `pwn-format-002` | Fuga con Format String | `pwn/format-002` | `medium` | 250 | `8093` |
+| `pwn-int-003` | Desbordamiento de Entero | `pwn/int-003` | `medium` | 300 | `8094` |
+| `pwn-ret2win-004` | Redirección de Flujo (ret2win) | `pwn/ret2win-004` | `hard` | 450 | `8095` |
 
-- This repo is **public** so the CLI can download challenges without credentials.
-- Challenges are **intentionally vulnerable** — run them only in disposable, isolated environments.
-- Never commit production secrets, backend credentials, GitHub tokens or user data here.
-- A challenge may contain its own flag locally (that is the point); the authoritative flag for
-  scoring lives in the EclipSec backend, never in the public API responses.
-
-See [CONTRIBUTING.md](CONTRIBUTING.md) to add a challenge.
+### Misceláneo (`misc/`)
+| ID | Nombre | Ruta | Dificultad | Puntos | Puerto |
+| :--- | :--- | :--- | :--- | :---: | :---: |
+| `misc-encoding-001` | Capas de Codificación | `misc/encoding-001` | `easy` | 100 | `8096` |
+| `misc-git-002` | Secreto en el Historial Git | `misc/git-002` | `easy` | 150 | `8097` |
+| `misc-jail-003` | Motor de Reglas Restringido | `misc/jail-003` | `medium` | 250 | `8098` |
+| `misc-automation-004` | Automatización contra Reloj | `misc/automation-004` | `hard` | 350 | `8099` |

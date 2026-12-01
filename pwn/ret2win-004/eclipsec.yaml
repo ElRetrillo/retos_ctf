@@ -1,0 +1,17 @@
+id: pwn-ret2win-004
+name: Redirección de Flujo (ret2win)
+version: "1.0"
+
+category: pwn
+difficulty: hard
+points: 450
+
+author: EclipSec
+description: >-
+  Un binario en C compilado sin protector de pila ni PIE lee un paquete en un
+  buffer de tamaño fijo. Encuentra la dirección de vault_unlock() y redirige el
+  flujo de ejecución enviando tu payload en hexadecimal.
+
+target:
+  type: http
+  port: 8095

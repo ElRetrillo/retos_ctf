@@ -1,0 +1,17 @@
+id: misc-encoding-001
+name: Capas de Codificación
+version: "1.0"
+
+category: misc
+difficulty: easy
+points: 100
+
+author: EclipSec
+description: >-
+  Un mensaje interceptado fue empaquetado usando cuatro capas sucesivas de
+  codificación estándar. Descarga o inspecciona el payload y revierte las
+  transformaciones hasta recuperar el secreto original.
+
+target:
+  type: http
+  port: 8096
